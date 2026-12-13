@@ -86,6 +86,11 @@ class MLPBaseClassifier(BaseEstimator, ClassifierMixin):
 
         return self
 
+    def _outputs_to_probabilities(self, outputs):
+        # The model outputs logits. Subclasses whose model outputs
+        # probabilities override this method.
+        return torch.softmax(outputs, dim=1)
+
     def _compute_loss(self, y, pred):
         if not hasattr(self, "loss"):
             self.loss = CrossEntropyLoss(weight=self._class_weights)
@@ -161,8 +166,7 @@ class MLPBaseClassifier(BaseEstimator, ClassifierMixin):
         X = torch.from_numpy(X).float().to(device)
         self.model.eval()
         with torch.no_grad():
-            logits = self.model(X)
-            probas = torch.softmax(logits, dim=1)
+            probas = self._outputs_to_probabilities(self.model(X))
         return probas.cpu().numpy()
 
     def predict(self, X):

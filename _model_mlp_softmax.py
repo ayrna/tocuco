@@ -26,7 +26,6 @@ class MLPModel(nn.Module):
             )
 
         self.classification = nn.Linear(n_hidden_units, num_classes)
-        self.output = nn.Softmax(dim=-1)
 
     def forward(self, x):
         x = self.flatten(x)
@@ -34,9 +33,7 @@ class MLPModel(nn.Module):
         if self.hidden_layers is not None:
             for hidden_layer in self.hidden_layers:
                 h = self.activation(hidden_layer(h))
-        classification = self.classification(h)
-        out = self.output(classification)
-        return out
+        return self.classification(h)
 
 
 class MLPClassifier(MLPBaseClassifier):
