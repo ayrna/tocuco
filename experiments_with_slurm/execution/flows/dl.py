@@ -10,7 +10,7 @@ from torch import cuda, manual_seed, use_deterministic_algorithms
 
 from execution.paramsearch import get_gridsearch_params
 from experiments.utils import (
-    compute_metrics,
+    compute_metrics_from_outputs,
     create_dataset_resample,
     get_dataset_fold,
     get_dataset_holdout,
@@ -329,16 +329,16 @@ def run_dl_flow(
             print("best_params")
             print(json.dumps(best_params, indent=4))
 
-        train_metrics = compute_metrics(train_targets, train_probs)
+        train_metrics = compute_metrics_from_outputs(train_targets, train_probs)
         print("train_metrics")
         print(json.dumps(train_metrics, indent=4))
 
         if val_probs is not None:
-            val_metrics = compute_metrics(val_targets, val_probs)
+            val_metrics = compute_metrics_from_outputs(val_targets, val_probs)
             print("val_metrics")
             print(json.dumps(val_metrics, indent=4))
 
-        test_metrics = compute_metrics(test_targets, test_probs)
+        test_metrics = compute_metrics_from_outputs(test_targets, test_probs)
         print("test_metrics")
         print(json.dumps(test_metrics, indent=4))
 

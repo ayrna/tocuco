@@ -11,7 +11,7 @@ def find_best_estimator_configs(
 ):
     from remayn.result_set import ResultFolder
 
-    from experiments.utils import compute_metrics
+    from experiments.utils import compute_metrics_from_outputs
 
     def filter_fn(result):
         if not result.config["estimator_name"] in estimators:
@@ -38,7 +38,7 @@ def find_best_estimator_configs(
             "meta_config",
         ],
         best_params_columns=["max_iter"],
-        metrics_fn=compute_metrics,
+        metrics_fn=compute_metrics_from_outputs,
         filter_fn=filter_fn,
         include_train=False,
         include_val=True,
