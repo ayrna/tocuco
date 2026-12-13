@@ -194,7 +194,6 @@ def get_estimator_config(estimator_name):
             }
 
             param_grid = {
-                "max_iter": [1000, 1500, 3000, 5000],
                 "fit_intercept": [True, False],
             }
 

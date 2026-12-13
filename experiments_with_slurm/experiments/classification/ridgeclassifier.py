@@ -11,7 +11,7 @@ class RidgeClassifier(BaseEstimator, ClassifierMixin):
         num_classes,
         alphas=(0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0),
         fit_intercept=True,
-        max_iter=1000,
+        max_iter=1000,  # Unused: RidgeClassifierCV has no iterative solver.
         cv=None,
         scoring=None,
         class_weight=None,
@@ -29,11 +29,12 @@ class RidgeClassifier(BaseEstimator, ClassifierMixin):
         self.model_ = None
         self.best_params_ = {}
 
-        self.initialize()
-
     def initialize(self):
+        # Built in fit so that parameters set after construction (for
+        # example by GridSearchCV) reach the model.
         self.model_ = RidgeClassifierCV(
             alphas=self.alphas,
+            fit_intercept=self.fit_intercept,
             class_weight=self.class_weight,
         )
 
@@ -60,19 +61,10 @@ class RidgeClassifier(BaseEstimator, ClassifierMixin):
         y = np.asarray(y)
         self.classes_ = np.unique(y)
 
-        n_fit_loops = 1
-        if self.max_iter is not None:
-            n_fit_loops = int(self.max_iter)
-            if n_fit_loops < 1:
-                raise ValueError("max_iter must be >= 1 when provided")
+        self.initialize()
+        self.model_.fit(X, y, **fit_params)
 
-        for _ in range(n_fit_loops):
-            self.model_.fit(X, y, **fit_params)
-
-        if hasattr(self.model_, "alpha_"):
-            self.best_params_ = {"alpha": float(self.model_.alpha_), "max_iter": n_fit_loops}
-        else:
-            self.best_params_ = {"max_iter": n_fit_loops}
+        self.best_params_ = {"alpha": float(self.model_.alpha_)}
 
         return self
 
