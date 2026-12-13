@@ -1,3 +1,4 @@
+import torch
 from torch import nn
 from dlordinal.output_layers import CLM
 from _model_mlp_base import MLPBaseClassifier
@@ -74,3 +75,13 @@ class MLPCLMClassifier(MLPBaseClassifier):
             min_distance=self.min_distance,
         )
         return self
+
+    def _outputs_to_probabilities(self, outputs):
+        # The CLM layer outputs class probabilities.
+        return outputs
+
+    def _compute_loss(self, y, pred):
+        if not hasattr(self, "loss"):
+            self.loss = nn.NLLLoss(weight=self._class_weights)
+
+        return self.loss(torch.log(torch.clamp(pred, min=1e-9)), y)
