@@ -14,7 +14,7 @@ import time
 
 from remayn.result_set import ResultFolder
 from remayn.report import create_excel_columns_report, create_excel_summary_report
-from experiments.utils import compute_metrics
+from experiments.utils import compute_metrics_from_outputs
 
 
 def collect_results(
@@ -95,7 +95,7 @@ def collect_results(
             config_columns=config_columns_to_include,
             best_params_columns=best_params_columns_to_include,
             filter_fn=filter_fn,
-            metrics_fn=compute_metrics,
+            metrics_fn=compute_metrics_from_outputs,
             include_train=include_train,
             include_val=include_val,
             config_columns_prefix="",
@@ -149,7 +149,7 @@ def collect_results(
     )
     full_excel_path = f"{output_file_wo_ext}.xlsx"
 
-    metrics_example = compute_metrics([1], [[1.0, 2.0]])
+    metrics_example = compute_metrics_from_outputs([1], [[1.0, 2.0]])
     metric_columns = list(metrics_example.keys())
     group_columns = ["dataset", "estimator_name"]
 

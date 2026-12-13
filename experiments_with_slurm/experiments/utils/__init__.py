@@ -1,5 +1,6 @@
 __all__ = [
     "compute_metrics",
+    "compute_metrics_from_outputs",
     "get_dataset_info",
     "load_data",
     "get_dataset_fold",
@@ -29,5 +30,5 @@ from .estimators_external import (
     get_estimator_config,
 )
 
-from .metrics import compute_metrics
+from .metrics import compute_metrics, compute_metrics_from_outputs
 from .scorers import SCORERS, get_scorer
