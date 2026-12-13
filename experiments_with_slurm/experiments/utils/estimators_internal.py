@@ -231,7 +231,6 @@ def get_estimator(estimator_name, num_classes, random_state, use_gpu_if_availabl
             )
 
             param_grid = {
-                "max_iter": [1000, 1500, 3000, 5000],
                 "fit_intercept": [True, False],
             }
 

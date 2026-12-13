@@ -68,7 +68,7 @@ MODELS = {
             class_weight="balanced",
         ),
         scoring=amae_scorer,
-        param_grid={"fit_intercept": [True, False], "max_iter": cv_max_iter},
+        param_grid={"fit_intercept": [True, False]},
         cv=CV_METHOD,
         n_jobs=1,
         verbose=3,
